@@ -1,5 +1,5 @@
 <?php
-require 'db.php'; require 'auth.php'; require 'rbac.php';
+require '../config/db.php'; require '../includes/auth.php'; require '../includes/rbac.php';
 require_any_role(['admin']);
 $pdo = db();
 
@@ -14,7 +14,7 @@ if (!empty($_FILES['image']['name'])) {
   $okTypes = ['image/jpeg','image/png'];
   if (in_array($_FILES['image']['type'], $okTypes, true) && $_FILES['image']['size'] <= 2_000_000) {
     $ext = pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION);
-    $fname = 'assets/images/' . uniqid('meal_', true) . '.' . $ext;
+    $fname = '../assets/images/' . uniqid('meal_', true) . '.' . $ext;
     move_uploaded_file($_FILES['image']['tmp_name'], $fname);
     $imagePath = $fname;
   }

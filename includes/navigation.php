@@ -32,18 +32,26 @@ function navigation_links(): array {
 
 function render_nav(): void {
   $links = navigation_links();
-   echo '<header><nav>';
-   foreach ($links as $link) {
-      echo '<a href="' . h($link['href']) . '">' . h($link['label']) . '</a>';
-    }
-   $user = user();
-  if ($user) {
-      echo '<span style="font-weight: bold;">' . h(ucfirst($user['role'])) . ' • ' . h($user['name']) . '</span> ';
-      echo '<a href="logout.php">Logout</a>';
-    
-   } else {
-      echo '<a href="login.php">Login</a> <a href="register.php">Register</a>';
-   }
-    echo '</nav></header>';
+  $user = user();
   
+  echo '<nav class="nav">';
+  echo '<div class="nav-container">';
+  echo '<a href="index.php" class="nav-brand">Aunt Joy</a>';
+  echo '<ul class="nav-links">';
+  
+  foreach ($links as $link) {
+    echo '<li><a href="' . h($link['href']) . '">' . h($link['label']) . '</a></li>';
+  }
+  
+  if ($user) {
+    echo '<li><span style="color: var(--text-secondary);">' . h(ucfirst($user['role'])) . ' • ' . h($user['name']) . '</span></li>';
+    echo '<li><a href="logout.php">Logout</a></li>';
+  } else {
+    echo '<li><a href="login.php">Login</a></li>';
+    echo '<li><a href="register.php">Register</a></li>';
+  }
+  
+  echo '</ul>';
+  echo '</div>';
+  echo '</nav>';
 }

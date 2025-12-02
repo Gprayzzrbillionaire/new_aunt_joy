@@ -1,5 +1,5 @@
 <?php
-require 'db.php'; require 'auth.php'; require 'rbac.php'; require 'helpers.php'; require 'navigation.php';
+require '../config/db.php'; require '../includes/auth.php'; require '../includes/rbac.php'; require '../includes/helpers.php'; require '../includes/navigation.php';
 require_any_role(['admin']);
 $pdo = db();
 $msg = '';
@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
 $stats = get_system_stats();
 ?>
 <!doctype html><html><head><meta charset="utf-8"><title>System Settings</title>
-<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<link rel="stylesheet" href="../assets/css/style.css"></head><body>
 <?php render_nav(); ?>
 <div class="container">
   <h1>System Settings</h1>

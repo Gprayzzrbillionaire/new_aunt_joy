@@ -29,13 +29,13 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
 $eligibleUsers = $pdo->query("SELECT u.id, u.name, u.email, r.name AS role_name FROM users u JOIN roles r ON r.id=u.role_id WHERE r.name <> 'admin' ORDER BY u.created_at DESC")->fetchAll();
 $stats = get_system_stats();
 ?>
-<!doctype html><html><head><meta charset="utf-8"><title>Admin Dashboard</title>
-<link rel="stylesheet" href="../assets/css/style.css"></head><body>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin Dashboard</title>
+<link rel="stylesheet" href="../assets/css/modern.css"></head><body>
 <?php render_nav(); ?>
 <div class="container">
   <h1>Admin Dashboard</h1>
   <?php if ($msg): ?>
-    <p style="color:<?= $msg==='User promoted to admin' ? 'var(--accent)' : 'var(--danger)' ?>;margin-bottom:1rem;"><?= h($msg) ?></p>
+    <div class="alert <?= $msg==='User promoted to admin' ? 'alert-success' : 'alert-error' ?>"><?= h($msg) ?></div>
   <?php endif; ?>
   <section>
     <h2>System Statistics</h2>

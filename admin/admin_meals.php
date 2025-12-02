@@ -1,12 +1,12 @@
 <?php
-require 'db.php'; require 'auth.php'; require 'rbac.php'; require 'helpers.php'; require 'navigation.php';
+require '../config/db.php'; require '../includes/auth.php'; require '../includes/rbac.php'; require '../includes/helpers.php'; require '../includes/navigation.php';
 require_any_role(['admin']);
 $pdo = db();
 $cats = $pdo->query("SELECT * FROM categories ORDER BY name")->fetchAll();
 $meals = $pdo->query("SELECT m.*, c.name AS category FROM meals m JOIN categories c ON c.id=c.id ORDER BY m.created_at DESC")->fetchAll();
 ?>
 <!doctype html><html><head><meta charset="utf-8"><title>Admin Meals</title>
-<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<link rel="stylesheet" href="../assets/css/style.css"></head><body>
 <?php render_nav(); ?>
 <div class="container">
   <h1>Manage Meals</h1>

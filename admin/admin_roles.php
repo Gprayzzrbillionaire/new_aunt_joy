@@ -1,11 +1,11 @@
 <?php
-require 'db.php'; require 'auth.php'; require 'rbac.php'; require 'helpers.php'; require 'navigation.php';
+require '../config/db.php'; require '../includes/auth.php'; require '../includes/rbac.php'; require '../includes/helpers.php'; require '../includes/navigation.php';
 require_any_role(['admin']);
 $roles = get_all_roles();
 $pdo = db();
 ?>
 <!doctype html><html><head><meta charset="utf-8"><title>Roles & Permissions</title>
-<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<link rel="stylesheet" href="../assets/css/style.css"></head><body>
 <?php render_nav(); ?>
 <div class="container">
   <h1>Roles & Permissions</h1>

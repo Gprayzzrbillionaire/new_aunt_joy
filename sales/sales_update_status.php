@@ -1,5 +1,5 @@
 <?php
-require 'db.php'; require 'auth.php'; require 'rbac.php';
+require '../config/db.php'; require '../includes/auth.php'; require '../includes/rbac.php';
 require_any_role(['sales','admin']);
 $pdo = db();
 $orderId = (int)($_POST['order_id'] ?? 0);

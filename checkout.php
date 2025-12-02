@@ -1,5 +1,5 @@
 <?php
-require 'auth.php'; require 'rbac.php'; require 'csrf.php'; require 'helpers.php'; require 'navigation.php';
+require 'includes/auth.php'; require 'includes/rbac.php'; require 'includes/csrf.php'; require 'includes/helpers.php'; require 'includes/navigation.php';
 require_not_any_role(['admin', 'manager', 'sales']);
 $cart = $_SESSION['cart'] ?? [];
 ?>

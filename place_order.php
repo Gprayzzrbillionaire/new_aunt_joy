@@ -1,5 +1,5 @@
 <?php
-require 'db.php'; require 'auth.php'; require 'rbac.php'; require 'csrf.php'; require 'helpers.php'; require 'navigation.php';
+require 'config/db.php'; require 'includes/auth.php'; require 'includes/rbac.php'; require 'includes/csrf.php'; require 'includes/helpers.php'; require 'includes/navigation.php';
 require_not_any_role(['admin', 'manager', 'sales']);
 csrf_check($_POST['token'] ?? '');
 $addr = trim($_POST['delivery_address'] ?? '');

@@ -1,11 +1,11 @@
 <?php
-require 'db.php'; require 'auth.php'; require 'rbac.php'; require 'helpers.php'; require 'navigation.php';
+require '../config/db.php'; require '../includes/auth.php'; require '../includes/rbac.php'; require '../includes/helpers.php'; require '../includes/navigation.php';
 require_any_role(['manager','admin']);
 $pdo = db();
 $m = (int)($_GET['month'] ?? date('n'));
 $y = (int)($_GET['year'] ?? date('Y'));
 
-$sum = $pdo->prepare("SELECT COUNT(*) AS orders_count, COALESCE(SUM(total),0) AS total_revenue FROM orders WHERE MONTH(placed_at)=:m AND YEAR(placed_at)=:y");
+$sum = $pdo->prepare("SELECT COUNT(*) AS orders_count, COALESCE(SUM(total),0) AS total_revenue FROM orders WHERE MONTH(created_at)=:m AND YEAR(created_at)=:y");
 $sum->execute(['m'=>$m,'y'=>$y]); $summary = $sum->fetch();
 
 $best = $pdo->prepare("
@@ -13,12 +13,12 @@ $best = $pdo->prepare("
   FROM order_items oi 
   JOIN meals ON meals.id=oi.meal_id 
   JOIN orders o ON o.id=oi.order_id
-  WHERE MONTH(o.placed_at)=:m AND YEAR(o.placed_at)=:y
+  WHERE MONTH(o.created_at)=:m AND YEAR(o.created_at)=:y
   GROUP BY meals.name ORDER BY qty DESC LIMIT 10");
 $best->execute(['m'=>$m,'y'=>$y]); $bestSellers = $best->fetchAll();
 ?>
 <!doctype html><html><head><meta charset="utf-8"><title>Manager Dashboard</title>
-<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<link rel="stylesheet" href="../assets/css/style.css"></head><body>
 <?php render_nav(); ?>
 <div class="container">
   <h1>Sales Analytics</h1>

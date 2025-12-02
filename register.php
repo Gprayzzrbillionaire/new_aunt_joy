@@ -10,20 +10,22 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
   if (!$err) { header('Location: login.php'); exit; }
 }
 ?>
-<!doctype html><html><head><meta charset="utf-8"><title>Register</title>
-<link rel="stylesheet" href="assets/css/style.css"></head><body>
-<?php render_nav(); ?>
-<div class="container">
-  <h1>Register</h1>
-  <?php if (!empty($err)): ?><p style="color:red"><?= h($err) ?></p><?php endif; ?>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Create Account | Sign Up</title>
+<link rel="stylesheet" href="assets/css/modern.css"></head><body>
+<div class="auth-container">
+  <h1>Create Account</h1>
+  <p>Join Aunt Joy Restaurant today</p>
+  <?php if (!empty($err)): ?><div class="alert alert-error"><?= h($err) ?></div><?php endif; ?>
   <form method="post">
     <input type="hidden" name="token" value="<?= csrf_token() ?>">
-    <label>Full Name <input name="name" type="text" required></label>
-    <label>Email <input name="email" type="email" required></label>
-    <label>Password <input name="password" type="password" required></label>
-    <label>Confirm Password <input name="password_confirm" type="password" required></label>
-    <button type="submit">Register</button>
+    <input name="name" type="text" placeholder="Full Name" required>
+    <input name="email" type="email" placeholder="Email Address" required>
+    <input name="password" type="password" placeholder="Password" required>
+    <input name="password_confirm" type="password" placeholder="Confirm Password" required>
+    <button type="submit">Create Account</button>
   </form>
-  <p>Already have an account? <a href="login.php">Login here</a></p>
+  <div class="footer-link">
+    Already have an account? <a href="login.php">Sign in</a>
+  </div>
 </div>
 </body></html>

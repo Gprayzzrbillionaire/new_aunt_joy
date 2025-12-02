@@ -1,0 +1,1 @@
+<?php require 'db.php'; require 'auth.php'; logout(); header('Location: index.php'); ?>

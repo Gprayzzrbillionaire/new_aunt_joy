@@ -1,5 +1,5 @@
 <?php
-require 'db.php'; require 'auth.php'; require 'csrf.php'; require 'helpers.php'; require 'navigation.php';
+require 'config/db.php'; require 'includes/auth.php'; require 'includes/csrf.php'; require 'includes/helpers.php'; require 'includes/navigation.php';
 if ($_SERVER['REQUEST_METHOD']==='POST') {
   csrf_check($_POST['token'] ?? '');
   $email = $_POST['email'] ?? '';

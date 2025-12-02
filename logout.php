@@ -1,1 +1,1 @@
-<?php require 'db.php'; require 'auth.php'; logout(); header('Location: index.php'); ?>
+<?php require 'config/db.php'; require 'includes/auth.php'; logout(); header('Location: index.php'); ?>
